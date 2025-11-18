@@ -205,3 +205,139 @@ cython_debug/
 marimo/_static/
 marimo/_lsp/
 __marimo__/
+
+<!DOCTYPE html>
+<!-- Simple VLN monitor & test page for S7-1500 -->
+
+<!-- Allow writing tags in DB "AGV_VLN" -->
+<!-- AWP_In_Variable Name='"AGV_VLN"' -->
+
+<html>
+<head>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8">
+    <title>AGV VLN Monitor & Test</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        h1, h2 {
+            margin-bottom: 8px;
+        }
+        table {
+            border-collapse: collapse;
+            margin-bottom: 20px;
+            min-width: 450px;
+        }
+        th, td {
+            border: 1px solid #ccc;
+            padding: 4px 8px;
+        }
+        th {
+            background: #eee;
+            text-align: left;
+        }
+        .label {
+            width: 220px;
+        }
+        .center {
+            text-align: center;
+        }
+        .btn {
+            padding: 6px 14px;
+            margin-top: 8px;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>AGV VLN Monitor & Test</h1>
+
+    <!-- ======================
+         Live monitor section
+         ====================== -->
+    <h2>Live VLN Values (read only)</h2>
+    <table>
+        <tr>
+            <th class="label">Signal</th>
+            <th>Value</th>
+        </tr>
+        <tr>
+            <td>DistToLine_mm</td>
+            <td>:= "AGV_VLN".DistToLine_mm:</td>
+        </tr>
+        <tr>
+            <td>Theta_deg (vehicle heading)</td>
+            <td>:= "AGV_VLN".Theta_deg:</td>
+        </tr>
+        <tr>
+            <td>TargetHeading_deg (line heading)</td>
+            <td>:= "AGV_VLN".TargetHeading_deg:</td>
+        </tr>
+        <tr>
+            <td>SimEnable (0 = real Lidar, 1 = test)</td>
+            <td>:= "AGV_VLN".SimEnable:</td>
+        </tr>
+    </table>
+
+    <!-- ======================
+         Write test values
+         ====================== -->
+    <h2>Write Test Values to PLC</h2>
+    <!--
+         method="POST" so values are written into the PLC tags
+         via AWP_In_Variable in the header comment
+    -->
+    <form method="POST">
+        <table>
+            <tr>
+                <th class="label">Signal</th>
+                <th>New value to write</th>
+            </tr>
+            <tr>
+                <td>DistToLine_mm (Real)</td>
+                <td>
+                    <input name='"AGV_VLN".DistToLine_mm'
+                           size="10"
+                           type="text"
+                           value=':="AGV_VLN".DistToLine_mm:'>
+                </td>
+            </tr>
+            <tr>
+                <td>Theta_deg (Real)</td>
+                <td>
+                    <input name='"AGV_VLN".Theta_deg'
+                           size="10"
+                           type="text"
+                           value=':="AGV_VLN".Theta_deg:'>
+                </td>
+            </tr>
+            <tr>
+                <td>TargetHeading_deg (Real)</td>
+                <td>
+                    <input name='"AGV_VLN".TargetHeading_deg'
+                           size="10"
+                           type="text"
+                           value=':="AGV_VLN".TargetHeading_deg:'>
+                </td>
+            </tr>
+            <tr>
+                <td>SimEnable (Bool, 0 or 1)</td>
+                <td>
+                    <input name='"AGV_VLN".SimEnable'
+                           size="10"
+                           type="text"
+                           value=':="AGV_VLN".SimEnable:'>
+                </td>
+            </tr>
+        </table>
+
+        <input class="btn" type="submit" value="Write values to PLC">
+    </form>
+
+    <p style="font-size: 12px; color: #555;">
+        Tip: After pressing "Write", refresh the page (F5) to see updated live values.
+    </p>
+</body>
+</html>
